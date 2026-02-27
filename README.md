@@ -35,3 +35,52 @@ Protected `/docs` directory using `.htpasswd` file.
 
 ## Outcome
 Successfully deployed a secure and restricted HTTPS web server environment.
+---
+
+## Commands Used
+
+### Install Nginx
+```bash
+sudo apt update
+sudo apt install nginx -y
+```
+
+### Generate Self-Signed SSL Certificate
+```bash
+sudo mkdir -p /etc/nginx/ssl
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+-keyout /etc/nginx/ssl/nginx.key \
+-out /etc/nginx/ssl/nginx.crt
+```
+
+### Configure Nginx
+```bash
+sudo nano /etc/nginx/sites-available/default
+```
+
+### Create Authentication File
+```bash
+sudo apt install apache2-utils -y
+sudo htpasswd -c /etc/nginx/.docs_auth username
+```
+
+### Test and Restart Nginx
+```bash
+sudo nginx -t
+sudo systemctl restart nginx
+```
+
+### Verify Port 443
+```bash
+sudo ss -tulnp | grep 443
+```
+
+### Git Commands Used
+```bash
+git init
+git add .
+git commit -m "Initial commit - Secure Nginx HTTPS setup documentation"
+git branch -M main
+git remote add origin https://github.com/Sujith-PR/nginx-https-secure-setup.git
+git push -u origin main
+```
